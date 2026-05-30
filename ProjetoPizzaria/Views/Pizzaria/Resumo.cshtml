@@ -1,0 +1,29 @@
+﻿@model ProjetoPizzaria.Models.Pedido
+
+<div class="container mt-5">
+    <div class="alert alert-success">
+    <h3>Pedido Confirmado</h3>
+    <hr />
+        <!-- Refere-se ao objeto de dados que a Controller enviou para essa View. pega o tamanho da model-->
+    <p><strong>Tamanho:</strong>@Model.Tamanho</p>
+        <!-- Refere-se ao objeto de dados que a Controller enviou para essa View. pega os opcionais da model 
+            e realiza uma condicional ternaria se não escolher nenhuma opção vai para o default nenhuma opção-->
+    <p><strong>Adicionais:</strong>@(Model.Opcionais.Any() ?
+        string.Join(",",Model.Opcionais):"Nenhum Opçao")
+    </p>
+    <p><strong>Endereço:</strong> @Model.Endereco</p>
+
+        <h4 class="mt-4">Valor Total
+            <!-- 
+            formato "C" dentro do parêntese para que o valor apareça formatado 
+            como moeda (ex: R$ 25,00). No seu código original, as aspas estavam vazias.
+            -->
+                 <span>@ViewBag.Total.ToString("C")</span>
+                </h4>
+
+                <!-- chama novamente a tela do pedido-->
+        <a asp-action="NovoPedido"
+
+           class="btn btn-outline-primary mt-3">Novo Pedido</a>
+    </div>  
+</div>
